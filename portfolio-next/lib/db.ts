@@ -74,9 +74,9 @@ function ensureStarterProjects(db: Database.Database) {
       subtitle: "Flutter app for tracking workouts",
       tags: "Flutter, Dart",
       github_url: "https://github.com/Nico-Carlson/gym_app",
-      embed_url: "",
+      embed_url: "/embeds/gym-app/index.html",
       description:
-        "A Flutter app with web support in its project structure. No public deployment is configured, so the source repository is linked instead of showing a non-working embed.",
+        "An interactive Flutter workout tracker. Workout data is stored in this browser using SQLite backed by IndexedDB, so it stays local to this browser rather than syncing between devices.",
       sort_order: 5,
     },
     {
@@ -103,6 +103,11 @@ function ensureStarterProjects(db: Database.Database) {
       if (!existing) {
         addProject.run(project);
       } else if (existing.embed_url === "/embeds/falling-sand/index.html") {
+        db.prepare("UPDATE projects SET embed_url = ? WHERE id = ?").run(
+          project.embed_url,
+          existing.id,
+        );
+      } else if (project.embed_url && !existing.embed_url) {
         db.prepare("UPDATE projects SET embed_url = ? WHERE id = ?").run(
           project.embed_url,
           existing.id,

@@ -39,14 +39,24 @@ data/                 database + uploads (gitignored)
 
 ## Project demos
 
-The Coffee Tracker and Gym App project cards link to their source repositories
-because neither project has a public deployment. The Falling Sand game is a
-Java Swing desktop app, so its card links to the actual GitHub project instead
-of showing an unrelated browser prototype.
+The Gym App card embeds a web build of the actual Flutter app. Its workout data
+is stored locally in the visitor's browser and does not sync to other devices.
+The Coffee Tracker links to its source repository because it requires a PHP
+server and MySQL database, and no public deployment is configured. The Falling
+Sand game is a Java Swing desktop app, so its card links to the actual GitHub
+project rather than showing an unrelated browser prototype.
 
 Missing starter project cards are added automatically when the app starts, even
 when using an existing database. To add or edit other projects, use Admin ->
 Projects.
+
+## Building the Gym App embed
+
+The `Build Gym App web embed` GitHub Actions workflow builds the Flutter source
+from `Nico-Carlson/gym_app` using the web compatibility patch in
+`demos/gym-app-web.patch`. Download the `gym-app-web` workflow artifact and
+replace `public/embeds/gym-app/` with its contents to update the embedded build.
+The web bootstrap loads CanvasKit from the bundled `canvaskit/` directory.
 
 ## Adding a demo embed
 1. Put the built demo in `public/embeds/my-demo/` (CheerpJ `.jar` files work too).

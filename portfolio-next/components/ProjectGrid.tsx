@@ -102,6 +102,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                     src={open.embed_url}
                     title={`${open.title} demo`}
                     sandbox="allow-scripts allow-same-origin allow-forms"
+                    allow="clipboard-read; clipboard-write"
                   />
                 </div>
               )}
