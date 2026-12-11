@@ -37,6 +37,9 @@ jobs:
         working-directory: gym-app-source
         run: flutter build web --release --base-href /embeds/gym-app/
 
+      - name: Remove debug symbols and source maps
+        run: find gym-app-source/build/web -type f \( -name '*.symbols' -o -name '*.map' \) -delete
+
       - uses: actions/upload-artifact@v4
         with:
           name: gym-app-web
