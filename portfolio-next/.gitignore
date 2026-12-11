@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env.local
+# runtime data: database (has admin hash) and uploaded avatars
+/data/*
+!/data/.gitkeep
+next-env.d.ts
+*.tsbuildinfo

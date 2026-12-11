@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Falling Sand Simulation</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0f2547;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+      canvas {
+        background: #142238;
+        cursor: crosshair;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      let grid,
+        cols,
+        rows,
+        sz = 4,
+        hueValue = 0;
+      function setup() {
+        createCanvas(400, 400);
+        cols = width / sz;
+        rows = height / sz;
+        grid = makeGrid();
+      }
+      function draw() {
+        background(20);
+        if (
+          mouseIsPressed &&
+          mouseY > 0 &&
+          mouseY < height &&
+          mouseX > 0 &&
+          mouseX < width
+        ) {
+          let col = floor(mouseX / sz),
+            row = floor(mouseY / sz);
+          let matrix = 5;
+          for (let i = -matrix; i <= matrix; i++) {
+            for (let j = -matrix; j <= matrix; j++) {
+              if (
+                random() > 0.75 &&
+                col + i >= 0 &&
+                col + i < cols &&
+                row + j >= 0 &&
+                row + j < rows
+              ) {
+                grid[col + i][row + j] = hueValue;
+              }
+            }
+          }
+          hueValue = (hueValue + 0.5) % 360;
+        }
+        let nextGrid = makeGrid();
+        for (let x = 0; x < cols; x++) {
+          for (let y = 0; y < rows; y++) {
+            let state = grid[x][y];
+            if (state > 0) {
+              let below = y + 1;
+              let dir = random() < 0.5 ? 1 : -1;
+              if (below < rows && grid[x][below] === 0) {
+                nextGrid[x][below] = state;
+              } else if (
+                below < rows &&
+                x + dir >= 0 &&
+                x + dir < cols &&
+                grid[x + dir][below] === 0
+              ) {
+                nextGrid[x + dir][below] = state;
+              } else {
+                nextGrid[x][y] = state;
+              }
+            }
+          }
+        }
+        grid = nextGrid;
+        colorMode(HSB, 360, 255, 255);
+        for (let x = 0; x < cols; x++) {
+          for (let y = 0; y < rows; y++) {
+            if (grid[x][y] > 0) {
+              fill(grid[x][y], 255, 255);
+              noStroke();
+              rect(x * sz, y * sz, sz, sz);
+            }
+          }
+        }
+      }
+      function makeGrid() {
+        let arr = new Array(cols).fill(0).map(() => new Array(rows).fill(0));
+        return arr;
+      }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.js"></script>
+  </body>
+</html>
