@@ -56,6 +56,7 @@ The `Build Gym App web embed` GitHub Actions workflow builds the Flutter source
 from `Nico-Carlson/gym_app` using the web compatibility patch in
 `demos/gym-app-web.patch`. Download the `gym-app-web` workflow artifact and
 replace `public/embeds/gym-app/` with its contents to update the embedded build.
+The web bootstrap loads CanvasKit from the bundled `canvaskit/` directory.
 
 ## Adding a demo embed
 1. Put the built demo in `public/embeds/my-demo/` (CheerpJ `.jar` files work too).
