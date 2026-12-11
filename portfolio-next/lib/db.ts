@@ -57,6 +57,62 @@ function open(): Database.Database {
   return db;
 }
 
+function ensureStarterProjects(db: Database.Database) {
+  const projects = [
+    {
+      title: "Coffee Tracker",
+      subtitle: "Log coffee beans, brew parameters, and pour-over history",
+      tags: "PHP, MySQL, PDO, HTML, CSS",
+      github_url: "https://github.com/Nico-Carlson/coffee-tracker",
+      embed_url: "",
+      description:
+        "A responsive coffee log for managing beans, recording brew parameters, and reviewing rated brew history. This app requires a PHP server and a configured MySQL/MariaDB database, so the source repository is linked instead of embedding an unavailable hosted app.",
+      sort_order: 4,
+    },
+    {
+      title: "Gym App",
+      subtitle: "Flutter app for tracking workouts",
+      tags: "Flutter, Dart",
+      github_url: "https://github.com/Nico-Carlson/gym_app",
+      embed_url: "",
+      description:
+        "A Flutter app with web support in its project structure. No public deployment is configured, so the source repository is linked instead of showing a non-working embed.",
+      sort_order: 5,
+    },
+    {
+      title: "Falling Sand Game",
+      subtitle: "Java Swing sandbox with particle physics and cellular automata",
+      tags: "Java, Swing, Cellular Automata, Physics Simulation",
+      github_url: "https://github.com/Nico-Carlson/FallingSandGame",
+      embed_url: "",
+      description:
+        "A Java Swing desktop sandbox game from the linked GitHub repository. Paint and interact with sand, water, lava, steam, plants, fire, smoke, oil, boids, and Conway's Game of Life. The original app uses desktop Swing and cannot be embedded as a browser demo, so this card links directly to the real project.",
+      sort_order: 6,
+    },
+  ];
+  const findProject = db.prepare("SELECT id, embed_url FROM projects WHERE github_url = ?");
+  const addProject = db.prepare(
+    `INSERT INTO projects (title, subtitle, tags, github_url, embed_url, description, sort_order)
+     VALUES (@title, @subtitle, @tags, @github_url, @embed_url, @description, @sort_order)`,
+  );
+  const addMissingProjects = db.transaction(() => {
+    for (const project of projects) {
+      const existing = findProject.get(project.github_url) as
+        | { id: number; embed_url: string }
+        | undefined;
+      if (!existing) {
+        addProject.run(project);
+      } else if (existing.embed_url === "/embeds/falling-sand/index.html") {
+        db.prepare("UPDATE projects SET embed_url = ? WHERE id = ?").run(
+          project.embed_url,
+          existing.id,
+        );
+      }
+    }
+  });
+  addMissingProjects();
+}
+
 function seed(db: Database.Database) {
   const metaCount = (db.prepare("SELECT COUNT(*) AS c FROM site_meta").get() as { c: number }).c;
   if (metaCount === 0) {
@@ -153,6 +209,7 @@ function seed(db: Database.Database) {
 }
 
 export const db: Database.Database = globalThis.__portfolioDb ?? (globalThis.__portfolioDb = open());
+ensureStarterProjects(db);
 
 export function getMeta(): Meta {
   const rows = db.prepare("SELECT meta_key, meta_value FROM site_meta").all() as {

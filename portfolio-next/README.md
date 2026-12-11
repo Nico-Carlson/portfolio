@@ -37,11 +37,20 @@ public/embeds/        put demos here -> /embeds/<name>/index.html
 data/                 database + uploads (gitignored)
 ```
 
+## Project demos
+
+The Coffee Tracker and Gym App project cards link to their source repositories
+because neither project has a public deployment. The Falling Sand game is a
+Java Swing desktop app, so its card links to the actual GitHub project instead
+of showing an unrelated browser prototype.
+
+Missing starter project cards are added automatically when the app starts, even
+when using an existing database. To add or edit other projects, use Admin ->
+Projects.
+
 ## Adding a demo embed
 1. Put the built demo in `public/embeds/my-demo/` (CheerpJ `.jar` files work too).
 2. In Admin -> Projects set **Demo embed URL** to `/embeds/my-demo/index.html`.
-
-The three seeded projects have no embed yet because `embed_demo.php` doesn't exist here.
 
 ## Deploy on Ubuntu
 
