@@ -1,0 +1,43 @@
+name: Build Gym App web embed
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-gym-app-web.yml"
+      - "portfolio-next/demos/gym-app-web.patch"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Nico-Carlson/gym_app
+          ref: 7a3fcf7ec1e6c72c892da442e1a8840c4343935c
+          path: gym-app-source
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Apply web support
+        run: git -C gym-app-source apply --unidiff-zero "$GITHUB_WORKSPACE/portfolio-next/demos/gym-app-web.patch"
+
+      - name: Resolve packages and prepare SQLite web assets
+        working-directory: gym-app-source
+        run: |
+          flutter pub get
+          dart run sqflite_common_ffi_web:setup
+
+      - name: Build Flutter web app
+        working-directory: gym-app-source
+        run: flutter build web --release --base-href /embeds/gym-app/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gym-app-web
+          path: gym-app-source/build/web/
