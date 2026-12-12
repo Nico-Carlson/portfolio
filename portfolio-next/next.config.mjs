@@ -1,10 +1,14 @@
 /** @type {import('next').NextConfig} */
+const coffeeTrackerUrl = (
+  process.env.COFFEE_TRACKER_URL || "http://127.0.0.1:8001"
+).replace(/\/+$/, "");
+
 const nextConfig = {
   serverExternalPackages: ["better-sqlite3"],
   async rewrites() {
     return [
-      { source: "/coffee-tracker", destination: "http://127.0.0.1:8001/" },
-      { source: "/coffee-tracker/:path*", destination: "http://127.0.0.1:8001/:path*" },
+      { source: "/coffee-tracker", destination: `${coffeeTrackerUrl}/` },
+      { source: "/coffee-tracker/:path*", destination: `${coffeeTrackerUrl}/:path*` },
     ];
   },
   async headers() {

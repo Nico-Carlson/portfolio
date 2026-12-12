@@ -31,7 +31,10 @@
             typeof window.cheerpjCreateDisplay !== "function" ||
             typeof window.cheerpjRunJar !== "function"
           ) {
-            throw new Error("CheerpJ did not load. Check access to its CDN and reload the page.");
+            throw new Error(
+              "CheerpJ did not load from https://cjrtnc.leaningtech.com/4.2/loader.js. " +
+              "Check that your network, browser extensions, or firewall allow access to the CheerpJ CDN, then reload."
+            );
           }
 
           await window.cheerpjInit({ version: 17 });
