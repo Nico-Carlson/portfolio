@@ -69,53 +69,18 @@ Newest entries go at the top of the [Changelog](#changelog). Keep the
 
 ## 4. Design system
 
-**Theme name:** Field Survey (replaced the previous "Vibrant Warm Tech Navy").
+**Theme name:** Editorial index.
 
-### Why the redesign
-The old stylesheet used a cream background, navy, coral, amber, teal, and plum
-all at once, gradients on most surfaces, identical rounded cards with soft
-shadows, and a rainbow stripe on the hero. It read as a generic template and the
-palette had no relationship to the content.
+The public page uses warm paper, dark ink, and a muted rust accent with system
+fonts: a serif display face paired with a restrained sans-serif for body copy.
+The intro is open rather than boxed, projects are numbered rows instead of
+uniform cards, and experience is set as a simple two-column list. Section
+headings use plain language, while tags and metadata stay unboxed.
 
-### Direction
-Content is a developer and sysadmin working in Montana: robotics in forest
-terrain, simulations, databases, device fleets. The theme borrows from survey
-sheets and topographic maps: cool paper, ink, spruce green, glacier-lake blue.
-
-### Tokens
-
-| Token | Light | Dark | Used for |
-|---|---|---|---|
-| `--paper` | `#f1f4f0` | `#0d1512` | page background |
-| `--surface` | `#fafcf9` | `#131e1a` | cards, forms |
-| `--ink` / `--ink-muted` | `#101a17` / `#475a53` | `#e6eee9` / `#9db0a7` | text |
-| `--spruce` | `#1d4034` | `#8fd0b3` | primary buttons, rails, overlay bar |
-| `--lake` | `#1b6a82` | `#6fc1da` | headline, org names, links, hover edge |
-| `--flag` | `#e8590c` | same | brand dot + keyboard focus ring only |
-| `--rule` / `--rule-strong` | `#cdd6cf` / `#101a17` | `#26352e` / `#dbe6df` | hairlines / section rules |
-
-### Type
-- One family: **Schibsted Grotesk** (400-800), loaded via Google Fonts `@import`, with system fallbacks.
-- Big tight-tracked hero `h1` (`clamp(2.4rem, 6vw, 4.25rem)`), 800 weight.
-- Section kickers are sentence case, not tracked caps.
-- Body line length capped (`62ch` bio, `72ch` experience).
-
-### Principles
-- **One memorable thing:** the contour-line field behind the hero (pure CSS `repeating-radial-gradient`, masked to fade left).
-- Everything else is quiet: hairline borders, no shadows, no gradient fills.
-- **Structure carries meaning:**
-  - Experience gets a vertical rail because it *is* a timeline.
-  - Tech stack is spec-sheet columns with a top rule, not cards.
-  - Projects are the only true "cards" because they're the clickable things.
-- Different radii by role: cards 8px, controls 5px, tags 3px, pills round.
-- Dark mode via `prefers-color-scheme`, tokens only.
-- Mobile: nav scrolls horizontally, overlay becomes one scrolling column.
-- Quality floor: visible focus ring, `prefers-reduced-motion` respected, text contrast checked against the tokens.
-
-### Notes
-- Markup was **not** changed. Previously unstyled classes (`.no-embed-notice`, `.module-group`, `.bio-avatar-wrap`, `.expanded-title-group`, `.highlight-warm`) are now handled or intentionally left to inherit.
-- Removed the old per-card `nth-child` rainbow colouring. Badge text ("Interactive Embed" / "Repository Module") already says what a card is.
-- If you'd rather not call Google Fonts from a self-hosted site, download the font, put it in `/fonts`, and swap the `@import` for an `@font-face`. The fallbacks already look fine.
+Dark mode adapts the same palette through `prefers-color-scheme`. The layout
+keeps visible keyboard focus, reduced-motion support, and a single-column
+project/experience flow on small screens. Project rows still open the existing
+demo/source overlay.
 
 ---
 
@@ -148,6 +113,10 @@ sheets and topographic maps: cool paper, ink, spruce green, glacier-lake blue.
 ---
 
 ## 6. Changelog
+
+### 2026-12-12 - Editorial portfolio redesign
+- Replaced the card-heavy public layout with an open, numbered project list, serif display typography, and warmer paper/ink colors.
+- Simplified section copy and kept the existing keyboard-accessible project overlay and admin flow.
 
 ### 2026-12-02 - Ported to Next.js
 - Rebuilt as Next.js 15 App Router + TypeScript. Kept the SQLite schema identical so the old `portfolio.db` drops into `data/`.

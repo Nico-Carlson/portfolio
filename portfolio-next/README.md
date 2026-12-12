@@ -24,13 +24,13 @@ Copy your old `portfolio.db` to `data/portfolio.db` before the first run. The sc
 ```
 app/
   page.tsx            public page (server component)
-  layout.tsx          font + metadata
-  globals.css         the Field Survey theme
+  layout.tsx          page metadata
+  globals.css         editorial portfolio and admin styles
   admin/page.tsx      login + dashboard
   admin/actions.ts    all mutations (server actions, session-checked)
   uploads/[file]/     serves avatar uploads from data/uploads
 components/
-  ProjectGrid.tsx     cards + full-screen overlay (client)
+  ProjectGrid.tsx     numbered project rows + full-screen overlay (client)
   admin/              ActionForm, SubmitButton, Tabs (client)
 lib/
   db.ts               SQLite connection, schema, seed, queries

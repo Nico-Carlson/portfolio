@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-
-// Self-hosted at build time by Next, so no runtime call to Google.
-const font = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Nico Carlson — Software Developer & IT Systems Administrator",
@@ -12,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={font.variable}>
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

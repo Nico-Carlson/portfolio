@@ -89,56 +89,23 @@ portfolio-next/
 
 ## 4. Design system
 
-**Theme name:** Marked-up printout (replaced "Field Survey", which replaced "Vibrant Warm Tech Navy").
+**Theme name:** Editorial index.
 
-### Why it changed again
+The public page pairs warm paper and dark ink with a muted rust accent. System
+sans-serif body text and a serif display face keep the hierarchy personal and
+legible without a remote font dependency. The intro is open rather than boxed;
+projects use numbered rows, and experience uses a quiet two-column list instead
+of a card grid or timeline rail.
 
-Field Survey was tasteful but generic: sage green on paper, a decorative contour hero, an equal grid of rounded cards, pill tags, a small label above every heading, a dotted timeline. Those are the common defaults of generated sites, and a palette swap wouldn't have fixed that. The fix was structural plus one idiosyncratic device.
+Section labels use plain language, tags are unboxed, and the same page structure
+adapts to dark mode and narrow screens. Focus outlines and reduced-motion
+support remain in place. Project rows continue to open the existing demo/source
+overlay.
 
-### Concept
+### 2026-12-12 update
 
-A printed resume someone has gone over with a highlighter. Stark ink on paper, very heavy tightly-tracked type, one yellow highlighter used only where a person would mark a page.
-
-### Where the highlighter appears (and nowhere else)
-
-- the headline under the name (inline, wraps line by line)
-- hovered/focused project rows (the whole row, like marking a line)
-- button, tab and link hover; success alerts; text selection
-- the "GitHub" button inside the project overlay
-
-### Structure
-
-- **Projects:** ledger rows (title + subtitle | tags | badge), not cards.
-- **Tech stack:** definition list (label left, values right).
-- **Experience:** dates in a left margin column, no rail or dots.
-- **Hero:** no box; huge name; avatar tilted -2.5deg like a taped photo.
-- Section kickers are hidden (they repeated the heading). Brand dot and status dot hidden.
-
-### Tokens
-
-| Token                              | Light                 | Dark                  |
-| ---------------------------------- | --------------------- | --------------------- |
-| `--paper`                          | `#f7f8fa`             | `#121316`             |
-| `--surface`                        | `#ffffff`             | `#1a1b20`             |
-| `--ink` / `--ink-muted`            | `#14161a` / `#565b66` | `#ededee` / `#a2a5ad` |
-| `--mark` (highlighter)             | `#ffe94d`             | same                  |
-| `--mark-ink` (text on highlighter) | `#14161a`             | same                  |
-| `--danger`                         | `#b3261e`             | `#ff8d82`             |
-
-### Type
-
-Still Schibsted Grotesk via `next/font`, now used at weights 800-900 with tight tracking. h1 is `clamp(3rem, 9.5vw, 6.75rem)`. Swap the family in `app/layout.tsx` if you want a different voice; the CSS only reads `--font-sans`.
-
-### Rules of thumb
-
-- One accent. Don't add a second color.
-- Rules are ink (2-4px for sections, 1px for rows); no shadows except the hover highlight overhang.
-- Square-ish corners (2-3px). No gradients.
-- Tags are a plain comma list because that is what the data is.
-
-### Checked
-
-Previewed with a static copy of the markup at 1280px and 390px, light and dark (this sandbox lacked the web font, so check the real font on your machine).
+The PHP and Next.js public pages now share this visual direction and simpler
+copy. The original project interaction and admin links remain available.
 
 ---
 

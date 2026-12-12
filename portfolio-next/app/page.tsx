@@ -21,10 +21,10 @@ export default async function Home() {
             {name}
           </a>
           <nav className="nav-links">
-            <a href="#bio">Bio</a>
+            <a href="#bio">About</a>
             <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
-            <a href="#stack">Tech Stack</a>
+            <a href="#stack">Tools</a>
             <Link href="/admin" className="nav-admin-btn">
               {admin ? "Admin (signed in)" : "Admin login"}
             </Link>
@@ -47,7 +47,7 @@ export default async function Home() {
             </div>
             <div className="bio-content">
               <div className="status-pill">
-                <span className="pulse-dot" /> {meta.location || "Kalispell, MT"}
+                <span className="pulse-dot" /> Based in {meta.location || "Kalispell, MT"}
               </div>
               <h1>{name}</h1>
               <p className="headline">{meta.headline}</p>
@@ -76,11 +76,11 @@ export default async function Home() {
         <section id="projects" className="module-group">
           <div className="section-banner">
             <div>
-              <span className="section-kicker">Interactive modules</span>
-              <h2>Projects & repositories</h2>
+              <span className="section-kicker">A few things I’ve made</span>
+              <h2>Selected work</h2>
             </div>
             <p className="section-hint">
-              Select a project to open it full screen, with its live demo when it has one.
+              Small tools, apps, and experiments—some you can try right here.
             </p>
           </div>
           <ProjectGrid projects={projects} />
@@ -89,8 +89,8 @@ export default async function Home() {
         <section id="stack" className="module-group">
           <div className="section-banner">
             <div>
-              <span className="section-kicker">Systems and tooling</span>
-              <h2>Technical stack & certifications</h2>
+              <span className="section-kicker">The tools behind the work</span>
+              <h2>Tools I use</h2>
             </div>
           </div>
           <div className="stack-grid">
@@ -117,8 +117,8 @@ export default async function Home() {
         <section id="experience" className="module-group">
           <div className="section-banner">
             <div>
-              <span className="section-kicker">Career timeline</span>
-              <h2>Professional experience</h2>
+              <span className="section-kicker">Along the way</span>
+              <h2>Experience</h2>
             </div>
           </div>
           <div className="exp-list">
