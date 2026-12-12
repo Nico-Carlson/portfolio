@@ -12,6 +12,9 @@ npm run dev                     # http://localhost:3000
 
 First run creates `data/portfolio.db`, seeds your bio/projects/experience, and creates the `admin` user.
 If `ADMIN_PASSWORD` is not set, a random password is printed once in the terminal.
+`npm run dev` starts only Next.js. The Coffee Tracker also needs its Docker Compose
+PHP/MySQL service running; follow **Running the Coffee Tracker demo** below before
+opening that card.
 
 ### Keep your existing data
 Copy your old `portfolio.db` to `data/portfolio.db` before the first run. The schema is identical, and your existing admin password still works (bcryptjs reads PHP's `$2y$` hashes). Avatar files from the old `uploads/` go in `data/uploads/`; if the stored path is `uploads/x.jpg`, change it to `/uploads/x.jpg` in Admin -> Bio.
