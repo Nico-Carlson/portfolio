@@ -1,0 +1,6 @@
+ALTER TABLE tblUser
+    ADD COLUMN isAdmin TINYINT(1) NOT NULL DEFAULT 0;
+
+UPDATE tblUser
+SET isAdmin = 1
+WHERE userID = 8;

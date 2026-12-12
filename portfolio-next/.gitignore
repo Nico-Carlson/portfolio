@@ -2,6 +2,7 @@ node_modules
 .next
 .env
 .env.local
+.env.coffee
 # runtime data: database (has admin hash) and uploaded avatars
 /data/*
 !/data/.gitkeep

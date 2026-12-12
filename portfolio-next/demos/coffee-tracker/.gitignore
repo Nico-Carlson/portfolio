@@ -1,0 +1,21 @@
+# Database & Secrets
+includes/db_connect.php
+!includes/db_connect.php
+.env
+*.local.php
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs & Web Server Artifacts
+*.log
+error_log
+
+# PHP CS Fixer configuration
+/.php-cs-fixer.cache
+/.php-cs-fixer.php

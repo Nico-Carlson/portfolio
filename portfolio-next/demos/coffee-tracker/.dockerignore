@@ -1,0 +1,4 @@
+.git
+.env
+*.log
+error_log

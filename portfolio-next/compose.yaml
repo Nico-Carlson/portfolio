@@ -1,0 +1,35 @@
+services:
+  coffee-db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: coffee_tracker
+      MARIADB_USER: coffee_tracker
+      MARIADB_PASSWORD: ${COFFEE_DB_PASSWORD:?Set COFFEE_DB_PASSWORD in .env.coffee}
+      MARIADB_ROOT_PASSWORD: ${COFFEE_DB_ROOT_PASSWORD:?Set COFFEE_DB_ROOT_PASSWORD in .env.coffee}
+    volumes:
+      - coffee-db-data:/var/lib/mysql
+      - ./demos/coffee-tracker/schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  coffee-app:
+    build:
+      context: ./demos/coffee-tracker
+    restart: unless-stopped
+    environment:
+      COFFEE_DB_HOST: coffee-db
+      COFFEE_DB_NAME: coffee_tracker
+      COFFEE_DB_USER: coffee_tracker
+      COFFEE_DB_PASSWORD: ${COFFEE_DB_PASSWORD:?Set COFFEE_DB_PASSWORD in .env.coffee}
+    depends_on:
+      coffee-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8001:80"
+
+volumes:
+  coffee-db-data:
