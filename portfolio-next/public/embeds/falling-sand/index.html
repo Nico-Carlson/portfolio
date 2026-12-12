@@ -43,7 +43,7 @@
 
           window.cheerpjCreateDisplay(-1, -1, document.querySelector("#display"));
           statusMessage.textContent = "Starting Falling Sand Game…";
-          const running = window.cheerpjRunJar("/app/FallingSandGame.jar");
+          const running = window.cheerpjRunJar("/app/app/FallingSandGame.jar");
           status.remove();
           await running;
         } catch (error) {
