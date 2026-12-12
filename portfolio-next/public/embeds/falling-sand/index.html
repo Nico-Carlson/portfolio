@@ -20,22 +20,34 @@
       <a href="https://github.com/Nico-Carlson/FallingSandGame" target="_blank" rel="noopener noreferrer">View source</a>
     </div>
     <div id="display"></div>
-    <script type="module">
+    <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+    <script>
       const status = document.querySelector("#status");
       const statusMessage = document.querySelector("#status-message");
-      try {
-        const cheerpj = await import("https://cjrtnc.leaningtech.com/4.2/loader.js");
-        await cheerpj.cheerpjInit({ version: 17 });
-        cheerpj.cheerpjCreateDisplay(-1, -1, document.querySelector("#display"));
-        statusMessage.textContent = "Starting Falling Sand Game…";
-        const running = cheerpj.cheerpjRunJar("/app/FallingSandGame.jar");
-        status.remove();
-        await running;
-      } catch (error) {
-        document.body.prepend(status);
-        statusMessage.textContent = `The Java runtime could not start: ${error}`;
-        console.error("Falling Sand Java runtime failed to start", error);
+      async function startGame() {
+        try {
+          if (
+            typeof window.cheerpjInit !== "function" ||
+            typeof window.cheerpjCreateDisplay !== "function" ||
+            typeof window.cheerpjRunJar !== "function"
+          ) {
+            throw new Error("CheerpJ did not load. Check access to its CDN and reload the page.");
+          }
+
+          await window.cheerpjInit({ version: 17 });
+          window.cheerpjCreateDisplay(-1, -1, document.querySelector("#display"));
+          statusMessage.textContent = "Starting Falling Sand Game…";
+          const running = window.cheerpjRunJar("/app/FallingSandGame.jar");
+          status.remove();
+          await running;
+        } catch (error) {
+          document.body.prepend(status);
+          statusMessage.textContent = `The Java runtime could not start: ${error}`;
+          console.error("Falling Sand Java runtime failed to start", error);
+        }
       }
+
+      startGame();
     </script>
   </body>
 </html>
