@@ -93,7 +93,7 @@ new file mode 100644
 index 0000000..a61bf36
 --- /dev/null
 +++ b/lib/data/seed_ppl_demo.dart
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,162 @@
 +import 'package:flutter/foundation.dart';
 +
 +import 'app_database.dart';
