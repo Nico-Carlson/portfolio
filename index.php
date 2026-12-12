@@ -25,10 +25,10 @@ $is_admin = !empty($_SESSION['admin_id']);
                 <?= e($meta['name'] ?? 'Nico Carlson') ?>
             </a>
             <nav class="nav-links">
-                <a href="#bio">Bio</a>
+                <a href="#bio">About</a>
                 <a href="#projects">Projects</a>
                 <a href="#experience">Experience</a>
-                <a href="#stack">Tech Stack</a>
+                <a href="#stack">Tools</a>
                 <a href="admin.php" class="nav-admin-btn"><?= $is_admin ? 'Admin GUI (Active)' : 'Admin Login' ?></a>
             </nav>
         </div>
@@ -48,7 +48,7 @@ $is_admin = !empty($_SESSION['admin_id']);
                 </div>
                 <div class="bio-content">
                     <div class="status-pill">
-                        <span class="pulse-dot"></span> <?= e($meta['location'] ?? 'Kalispell, MT') ?>
+                        <span class="pulse-dot"></span> Based in <?= e($meta['location'] ?? 'Kalispell, MT') ?>
                     </div>
                     <h1><?= e($meta['name'] ?? 'Nico Carlson') ?></h1>
                     <p class="headline"><?= e($meta['headline'] ?? '') ?></p>
@@ -73,10 +73,10 @@ $is_admin = !empty($_SESSION['admin_id']);
         <section id="projects" class="module-group">
             <div class="section-banner">
                 <div>
-                    <span class="section-kicker">INTERACTIVE MODULES</span>
-                    <h2>Projects & Repositories</h2>
+                    <span class="section-kicker">A few things I’ve made</span>
+                    <h2>Selected work</h2>
                 </div>
-                <p class="section-hint">Click any project module to expand full-screen with its live embedded simulation or repo view.</p>
+                <p class="section-hint">Small tools, apps, and experiments—some you can try right here.</p>
             </div>
 
             <div class="projects-grid">
@@ -95,8 +95,8 @@ $is_admin = !empty($_SESSION['admin_id']);
                              data-embed="<?= e($proj['embed_url']) ?>"
                              data-description="<?= e($proj['description']) ?>">
                         <div class="card-top">
-                            <span class="module-badge"><?= !empty($proj['embed_url']) ? 'Interactive Embed' : 'Repository Module' ?></span>
-                            <span class="expand-icon" title="Click to expand full screen">⛶ Expand</span>
+                            <span class="module-badge"><?= !empty($proj['embed_url']) ? 'Live demo' : 'Source code' ?></span>
+                            <span class="expand-icon" title="Open project details">Open details ↗</span>
                         </div>
                         <h3><?= e($proj['title']) ?></h3>
                         <p class="card-subtitle"><?= e($proj['subtitle']) ?></p>
@@ -115,8 +115,8 @@ $is_admin = !empty($_SESSION['admin_id']);
         <section id="stack" class="module-group">
             <div class="section-banner">
                 <div>
-                    <span class="section-kicker">SYSTEMS & TOOLING</span>
-                    <h2>Technical Stack & Certifications</h2>
+                    <span class="section-kicker">The tools behind the work</span>
+                    <h2>Tools I use</h2>
                 </div>
             </div>
 
@@ -145,8 +145,8 @@ $is_admin = !empty($_SESSION['admin_id']);
         <section id="experience" class="module-group">
             <div class="section-banner">
                 <div>
-                    <span class="section-kicker">CAREER TIMELINE</span>
-                    <h2>Professional Experience</h2>
+                    <span class="section-kicker">Along the way</span>
+                    <h2>Experience</h2>
                 </div>
             </div>
 

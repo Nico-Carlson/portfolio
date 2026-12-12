@@ -52,8 +52,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
             }}
           >
             <div className="card-top">
-              <span className="module-badge">{p.embed_url ? "Interactive Embed" : "Repository Module"}</span>
-              <span className="expand-icon">⛶ Expand</span>
+              <span className="module-badge">{p.embed_url ? "Live demo" : "Source code"}</span>
+              <span className="expand-icon">Open details ↗</span>
             </div>
             <h3>{p.title}</h3>
             <p className="card-subtitle">{p.subtitle}</p>
