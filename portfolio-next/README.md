@@ -47,12 +47,11 @@ The Gym demo has a heavier initial load than the static demos because Flutter
 Web starts its JavaScript/CanvasKit renderer and SQLite WebAssembly database.
 The sample data is written in one transaction with batched inserts and is only
 created for an empty workout log.
-The Coffee Tracker card opens a browser-local demo with 12 sample coffees and
-60 sample brews spanning the last 90 days. Visitors can add coffees, log brews,
-edit or delete entries, and filter the history; data is saved in local storage
-and does not sync to other devices. The Falling Sand card opens an interactive
-Canvas simulation inspired by the Java Swing project, with a preloaded scene,
-particle tools, simulation controls, and local save/load.
+The Coffee Tracker card runs the actual PHP/MySQL project, including its 12
+sample coffees and 60 sample brews. It uses a shared demo account and database,
+so changes are visible to other visitors; do not enter personal information.
+The Falling Sand card runs the original Java Swing application in the browser
+through CheerpJ rather than a rewritten simulation.
 
 Missing starter project cards are added automatically when the app starts, even
 when using an existing database. To add or edit other projects, use Admin ->
@@ -64,11 +63,36 @@ The `Build Gym App web embed` GitHub Actions workflow builds the Flutter source
 from `Nico-Carlson/gym_app` using the web compatibility patch in
 `demos/gym-app-web.patch`. Download the `gym-app-web` workflow artifact and
 replace `public/embeds/gym-app/` with its contents to update the embedded build.
-The web bootstrap loads CanvasKit from the bundled `canvaskit/` directory.
+The workflow checks the generated bootstrap syntax. The web bootstrap loads
+CanvasKit from the bundled `canvaskit/` directory.
+
+## Running the Coffee Tracker demo
+
+The Coffee Tracker requires Docker and a persistent MariaDB volume. Create
+private database passwords, then start the PHP app and database from this
+directory:
+
+```bash
+cp .env.coffee.example .env.coffee
+# Edit .env.coffee and replace both passwords with unique random values.
+docker compose --env-file .env.coffee up -d --build
+```
+
+The original `schema.sql` initializes a fresh database. On first startup, the
+original `DemoSeeder.php` populates its demo user with 12 coffees and 60 brews.
+The seed runs only if that demo user is missing, so container restarts do not
+overwrite visitor changes. Next.js proxies `/coffee-tracker/` to the PHP
+service on `127.0.0.1:8001`; keep that port private.
 
 ## Adding a demo embed
 1. Put the built demo in `public/embeds/my-demo/` (CheerpJ `.jar` files work too).
 2. In Admin -> Projects set **Demo embed URL** to `/embeds/my-demo/index.html`.
+
+The Falling Sand JAR at `public/app/FallingSandGame.jar` is built from the
+pinned upstream Java source by the `Build Falling Sand web embed` workflow.
+Download the `falling-sand-web` workflow artifact and replace the checked-in
+JAR to update it. CheerpJ's browser runtime is loaded from Leaning Technologies'
+CDN, so visitors need access to that service.
 
 ## Deploy on Ubuntu
 
@@ -92,8 +116,12 @@ UNIT
 sudo systemctl enable --now portfolio
 ```
 
-Nginx: proxy `/` to `127.0.0.1:3000`. Set `COOKIE_SECURE=true` once you're on HTTPS.
-For `.jar` demos, let Nginx serve `/embeds/` straight from `public/embeds/` so Range requests work.
+Nginx: proxy `/` to `127.0.0.1:3000`. Set `COOKIE_SECURE=true` once you're on
+HTTPS. Keep `/coffee-tracker/` on the Next.js proxy so it reaches the PHP
+service. For the Gym assets and JAR, let Nginx serve `/embeds/` and `/app/`
+straight from `portfolio-next/public/` so Range requests work. Start the Coffee
+Compose services alongside the portfolio and retain the `coffee-db-data` volume
+when deploying updates.
 
 ## Security notes
 - All writes go through server actions that check the session; Next also checks request origin on actions.

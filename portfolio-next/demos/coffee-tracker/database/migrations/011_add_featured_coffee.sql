@@ -1,0 +1,2 @@
+ALTER TABLE tblCoffee
+    ADD COLUMN isFeatured TINYINT(1) NOT NULL DEFAULT 0;

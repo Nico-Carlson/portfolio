@@ -64,9 +64,9 @@ function ensureStarterProjects(db: Database.Database) {
       subtitle: "Log coffee beans, brew parameters, and pour-over history",
       tags: "PHP, MySQL, PDO, HTML, CSS",
       github_url: "https://github.com/Nico-Carlson/coffee-tracker",
-      embed_url: "/embeds/coffee-tracker/index.html",
+      embed_url: "/coffee-tracker/demo.php",
       description:
-        "An interactive browser-local coffee log with a seeded shelf of 12 coffees and 60 sample brews. Add coffees, log and edit recipes, rate cups, and filter brew history; your changes stay in this browser.",
+        "The original PHP and MySQL Coffee Tracker, running with its demo account and 12 coffees plus 60 sample brews. Add beans, log and edit brews, and review history and metrics. Demo changes are shared with other visitors, so do not enter personal information.",
       sort_order: 4,
     },
     {
@@ -86,10 +86,14 @@ function ensureStarterProjects(db: Database.Database) {
       github_url: "https://github.com/Nico-Carlson/FallingSandGame",
       embed_url: "/embeds/falling-sand/index.html",
       description:
-        "An interactive browser sandbox inspired by the Java project. Paint with sand, water, lava, oil, plants, and other materials; pause, adjust the brush and simulation speed, and save or load a local scene.",
+        "The original Java Swing game running in the browser through CheerpJ. Its original particle physics, element behaviors, controls, Boid, and Conway modes are preserved.",
       sort_order: 6,
     },
   ];
+  const legacyEmbedUrls = new Set([
+    "/embeds/coffee-tracker/index.html",
+    "/embeds/falling-sand/index.html",
+  ]);
   const findProject = db.prepare("SELECT id, embed_url FROM projects WHERE github_url = ?");
   const addProject = db.prepare(
     `INSERT INTO projects (title, subtitle, tags, github_url, embed_url, description, sort_order)
@@ -102,7 +106,7 @@ function ensureStarterProjects(db: Database.Database) {
         | undefined;
       if (!existing) {
         addProject.run(project);
-      } else if (!existing.embed_url || existing.embed_url === "/embeds/falling-sand/index.html") {
+      } else if (!existing.embed_url || legacyEmbedUrls.has(existing.embed_url)) {
         db.prepare("UPDATE projects SET embed_url = ?, subtitle = ?, description = ? WHERE id = ?").run(
           project.embed_url,
           project.subtitle,

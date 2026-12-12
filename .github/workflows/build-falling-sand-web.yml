@@ -1,0 +1,38 @@
+name: Build Falling Sand web embed
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-falling-sand-web.yml"
+      - "portfolio-next/demos/falling-sand-source.json"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Nico-Carlson/FallingSandGame
+          ref: c0329efdb54e0457459ba21e8a3fd6b5d47498a6
+          path: falling-sand-source
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Compile the original game
+        run: |
+          mkdir -p build/classes
+          javac --release 17 -d build/classes falling-sand-source/src/sandbox_game/*.java
+          jar --create --file FallingSandGame.jar --main-class sandbox_game.Sandbox_Game -C build/classes .
+          jar --list --file FallingSandGame.jar | grep -Fx 'sandbox_game/Sandbox_Game.class'
+          unzip -p FallingSandGame.jar META-INF/MANIFEST.MF | tr -d '\r' | grep -Fx 'Main-Class: sandbox_game.Sandbox_Game'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: falling-sand-web
+          path: FallingSandGame.jar

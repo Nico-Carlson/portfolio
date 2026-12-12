@@ -37,6 +37,9 @@ jobs:
         working-directory: gym-app-source
         run: flutter build web --release --base-href /embeds/gym-app/
 
+      - name: Validate Flutter bootstrap
+        run: node --check gym-app-source/build/web/flutter_bootstrap.js
+
       - name: Remove debug symbols and source maps
         run: find gym-app-source/build/web -type f \( -name '*.symbols' -o -name '*.map' \) -delete
 
