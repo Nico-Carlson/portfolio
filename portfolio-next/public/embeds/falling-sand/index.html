@@ -26,11 +26,7 @@
       const statusMessage = document.querySelector("#status-message");
       async function startGame() {
         try {
-          if (
-            typeof window.cheerpjInit !== "function" ||
-            typeof window.cheerpjCreateDisplay !== "function" ||
-            typeof window.cheerpjRunJar !== "function"
-          ) {
+          if (typeof window.cheerpjInit !== "function") {
             throw new Error(
               "CheerpJ did not load from https://cjrtnc.leaningtech.com/4.2/loader.js. " +
               "Check that your network, browser extensions, or firewall allow access to the CheerpJ CDN, then reload."
@@ -38,6 +34,13 @@
           }
 
           await window.cheerpjInit({ version: 17 });
+          if (
+            typeof window.cheerpjCreateDisplay !== "function" ||
+            typeof window.cheerpjRunJar !== "function"
+          ) {
+            throw new Error("CheerpJ initialized without exposing the display and Java application APIs.");
+          }
+
           window.cheerpjCreateDisplay(-1, -1, document.querySelector("#display"));
           statusMessage.textContent = "Starting Falling Sand Game…";
           const running = window.cheerpjRunJar("/app/FallingSandGame.jar");
