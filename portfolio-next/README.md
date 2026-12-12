@@ -85,7 +85,12 @@ The original `schema.sql` initializes a fresh database. On first startup, the
 original `DemoSeeder.php` populates its demo user with 12 coffees and 60 brews.
 The seed runs only if that demo user is missing, so container restarts do not
 overwrite visitor changes. Next.js proxies `/coffee-tracker/` to the PHP
-service on `127.0.0.1:8001`; keep that port private.
+service at `COFFEE_TRACKER_URL` (default `http://127.0.0.1:8001`); keep that
+service private. If Next.js runs in a container, set `COFFEE_TRACKER_URL` to
+the PHP container's network address, such as `http://coffee-app:80`, rather
+than `127.0.0.1` (which would refer to the Next.js container itself). Set the
+variable in `.env.local` before starting Next.js; for production, set it in
+the build environment before running `npm run build`.
 
 ## Adding a demo embed
 1. Put the built demo in `public/embeds/my-demo/` (CheerpJ `.jar` files work too).
@@ -94,8 +99,11 @@ service on `127.0.0.1:8001`; keep that port private.
 The Falling Sand JAR at `public/app/FallingSandGame.jar` is built from the
 pinned upstream Java source by the `Build Falling Sand web embed` workflow.
 Download the `falling-sand-web` workflow artifact and replace the checked-in
-JAR to update it. CheerpJ's browser runtime is loaded from Leaning Technologies'
-CDN, so visitors need access to that service.
+JAR to update it. CheerpJ's browser runtime is loaded from
+`https://cjrtnc.leaningtech.com/4.2/loader.js`; visitors need network access to
+that CDN. If the embed reports that CheerpJ did not load, allowlist that host
+in the browser, network, or content blocker and reload. Java does not need to
+be installed on the visitor's device.
 
 ## Deploy on Ubuntu
 
