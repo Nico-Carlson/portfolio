@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#191c20">
+    <link rel="icon" href="data:,">
+    <title>Particle Field — Falling Sand</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <div class="game-title">
+          <span class="title-mark" aria-hidden="true">▦</span>
+          <div><p class="eyebrow">A LITTLE PHYSICS PLAYGROUND</p><h1>Particle Field</h1></div>
+        </div>
+        <div class="header-note"><span class="live-dot"></span> <span id="run-state">SIMULATION RUNNING</span></div>
+      </header>
+
+      <section class="toolbar" aria-label="Simulation controls">
+        <div class="tool-group">
+          <span class="group-label">MATERIAL</span>
+          <div class="palette" role="group" aria-label="Choose a material">
+            <button class="tool selected" data-material="sand" title="Sand (1)" aria-label="Sand"><i class="swatch sand"></i><span>Sand</span><kbd>1</kbd></button>
+            <button class="tool" data-material="water" title="Water (2)" aria-label="Water"><i class="swatch water"></i><span>Water</span><kbd>2</kbd></button>
+            <button class="tool" data-material="lava" title="Lava (3)" aria-label="Lava"><i class="swatch lava"></i><span>Lava</span><kbd>3</kbd></button>
+            <button class="tool" data-material="stone" title="Obsidian (4)" aria-label="Obsidian"><i class="swatch stone"></i><span>Stone</span><kbd>4</kbd></button>
+            <button class="tool" data-material="oil" title="Oil (5)" aria-label="Oil"><i class="swatch oil"></i><span>Oil</span><kbd>5</kbd></button>
+            <button class="tool" data-material="seed" title="Seed (6)" aria-label="Seed"><i class="swatch seed"></i><span>Seed</span><kbd>6</kbd></button>
+            <button class="tool" data-material="plant" title="Plant (7)" aria-label="Plant"><i class="swatch plant"></i><span>Plant</span><kbd>7</kbd></button>
+            <button class="tool" data-material="fire" title="Fire (8)" aria-label="Fire"><i class="swatch fire"></i><span>Fire</span><kbd>8</kbd></button>
+            <button class="tool" data-material="steam" title="Steam (9)" aria-label="Steam"><i class="swatch steam"></i><span>Steam</span></button>
+            <button class="tool" data-material="smoke" title="Smoke (0)" aria-label="Smoke"><i class="swatch smoke"></i><span>Smoke</span></button>
+            <button class="tool" data-material="boid" title="Boids: flocking agents" aria-label="Boids"><i class="swatch boid"></i><span>Boids</span></button>
+            <button class="tool" data-material="conway" title="Conway's Game of Life" aria-label="Conway"><i class="swatch conway"></i><span>Conway</span></button>
+            <button class="tool tool-eraser" data-material="eraser" title="Eraser (E)" aria-label="Eraser"><i class="swatch eraser"></i><span>Eraser</span><kbd>E</kbd></button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <label class="range-control"><span>Brush <b id="brush-value">5</b></span><input id="brush-size" type="range" min="1" max="18" value="5"></label>
+          <label class="range-control"><span>Speed <b id="speed-value">16 ms</b></span><input id="speed" type="range" min="8" max="60" value="16"></label>
+          <label class="range-control zoom-control"><span>Zoom <b id="zoom-value">100%</b></span><input id="zoom" type="range" min="65" max="115" value="100"></label>
+          <div class="control-buttons">
+            <button class="control-button" id="pause-button"><span id="pause-icon">Ⅱ</span> <span id="pause-label">Pause</span></button>
+            <button class="control-button" id="clear-button">Clear</button>
+            <button class="control-button" id="reset-button">Reset scene</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="world-panel">
+        <div class="world-bar"><span><span class="world-dot"></span> WORLD / 180 × 140</span><span id="world-hint">Drag to paint · Space to pause</span><span class="world-count" id="particle-count">0 particles</span></div>
+        <div class="canvas-wrap">
+          <canvas id="world" width="180" height="140" aria-label="Falling sand simulation canvas"></canvas>
+        </div>
+        <div class="world-footer">
+          <span id="status-message" role="status" aria-live="polite">A small world, ready for your ideas.</span>
+          <div class="world-actions"><button id="save-button">Save scene</button><button id="load-button">Load scene</button><span id="saved-label"></span></div>
+        </div>
+      </section>
+      <footer class="game-footer"><span>PARTICLES FIND THEIR OWN WAY</span><span>Draw with a selected material · Save data stays in this browser</span></footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -64,9 +64,9 @@ function ensureStarterProjects(db: Database.Database) {
       subtitle: "Log coffee beans, brew parameters, and pour-over history",
       tags: "PHP, MySQL, PDO, HTML, CSS",
       github_url: "https://github.com/Nico-Carlson/coffee-tracker",
-      embed_url: "",
+      embed_url: "/embeds/coffee-tracker/index.html",
       description:
-        "A responsive coffee log for managing beans, recording brew parameters, and reviewing rated brew history. This app requires a PHP server and a configured MySQL/MariaDB database, so the source repository is linked instead of embedding an unavailable hosted app.",
+        "An interactive browser-local coffee log with a seeded shelf of 12 coffees and 60 sample brews. Add coffees, log and edit recipes, rate cups, and filter brew history; your changes stay in this browser.",
       sort_order: 4,
     },
     {
@@ -84,9 +84,9 @@ function ensureStarterProjects(db: Database.Database) {
       subtitle: "Java Swing sandbox with particle physics and cellular automata",
       tags: "Java, Swing, Cellular Automata, Physics Simulation",
       github_url: "https://github.com/Nico-Carlson/FallingSandGame",
-      embed_url: "",
+      embed_url: "/embeds/falling-sand/index.html",
       description:
-        "A Java Swing desktop sandbox game from the linked GitHub repository. Paint and interact with sand, water, lava, steam, plants, fire, smoke, oil, boids, and Conway's Game of Life. The original app uses desktop Swing and cannot be embedded as a browser demo, so this card links directly to the real project.",
+        "An interactive browser sandbox inspired by the Java project. Paint with sand, water, lava, oil, plants, and other materials; pause, adjust the brush and simulation speed, and save or load a local scene.",
       sort_order: 6,
     },
   ];
@@ -102,14 +102,11 @@ function ensureStarterProjects(db: Database.Database) {
         | undefined;
       if (!existing) {
         addProject.run(project);
-      } else if (existing.embed_url === "/embeds/falling-sand/index.html") {
-        db.prepare("UPDATE projects SET embed_url = ? WHERE id = ?").run(
+      } else if (!existing.embed_url || existing.embed_url === "/embeds/falling-sand/index.html") {
+        db.prepare("UPDATE projects SET embed_url = ?, subtitle = ?, description = ? WHERE id = ?").run(
           project.embed_url,
-          existing.id,
-        );
-      } else if (project.embed_url && !existing.embed_url) {
-        db.prepare("UPDATE projects SET embed_url = ? WHERE id = ?").run(
-          project.embed_url,
+          project.subtitle,
+          project.description,
           existing.id,
         );
       }

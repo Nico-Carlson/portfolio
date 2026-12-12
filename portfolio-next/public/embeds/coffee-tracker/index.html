@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f0e7">
+    <link rel="icon" href="data:,">
+    <title>Field Notes — Coffee Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Coffee Tracker home">
+          <span class="brand-mark" aria-hidden="true">◒</span>
+          <span><strong>field notes</strong><small>coffee journal</small></span>
+        </a>
+        <nav class="tabs" aria-label="Main navigation">
+          <button class="tab active" data-tab="overview">Overview</button>
+          <button class="tab" data-tab="shelf">Coffee shelf <span id="shelf-count"></span></button>
+          <button class="tab" data-tab="history">Brew history</button>
+        </nav>
+        <button class="button button-dark top-action" data-action="new-brew">＋ Log a brew</button>
+      </header>
+
+      <main id="main-content" tabindex="-1"></main>
+
+      <footer class="footer">
+        <span>YOUR COFFEE, YOUR NOTES</span>
+        <span>Saved in this browser · <button class="text-button" data-action="reset-demo">Restore demo data</button></span>
+      </footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <dialog id="coffee-dialog">
+        <form id="coffee-form" method="dialog">
+          <div class="dialog-heading">
+            <div><p class="eyebrow">YOUR COLLECTION</p><h2>Add a coffee</h2></div>
+            <button type="button" class="icon-button" data-action="close-dialog" aria-label="Close">×</button>
+          </div>
+          <label>Coffee name<input name="name" required maxlength="80" placeholder="e.g. Kenya Kirinyaga"></label>
+          <label>Roaster<input name="roaster" required maxlength="80" placeholder="Roaster or producer"></label>
+          <div class="form-row">
+            <label>Roast
+              <select name="roast" required><option>Light</option><option selected>Medium</option><option>Dark</option></select>
+            </label>
+            <label>Process<input name="process" required maxlength="40" placeholder="Washed, natural..."></label>
+          </div>
+          <label>Tasting notes<textarea name="notes" maxlength="240" rows="3" placeholder="Flavors, origin, or anything to remember"></textarea></label>
+          <div class="dialog-actions">
+            <button type="button" class="button button-quiet" data-action="close-dialog">Cancel</button>
+            <button class="button button-dark" type="submit">Add to shelf</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="confirm-dialog">
+        <form method="dialog">
+          <p class="eyebrow">RESTORE SAMPLE DATA</p>
+          <h2>Replace this browser's data?</h2>
+          <p class="dialog-copy">This restores the original 12 coffees and 60 sample brews, replacing your changes in this browser.</p>
+          <div class="dialog-actions">
+            <button class="button button-quiet" value="cancel">Keep my data</button>
+            <button class="button button-dark" value="restore">Restore demo</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

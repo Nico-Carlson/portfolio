@@ -41,10 +41,18 @@ data/                 database + uploads (gitignored)
 
 The Gym App card embeds a web build of the actual Flutter app. Its workout data
 is stored locally in the visitor's browser and does not sync to other devices.
-The Coffee Tracker links to its source repository because it requires a PHP
-server and MySQL database, and no public deployment is configured. The Falling
-Sand game is a Java Swing desktop app, so its card links to the actual GitHub
-project rather than showing an unrelated browser prototype.
+An empty workout log is preloaded with four weeks of sample PPL sessions and
+Push, Pull, and Legs starter templates; the sample entries are labeled.
+The Gym demo has a heavier initial load than the static demos because Flutter
+Web starts its JavaScript/CanvasKit renderer and SQLite WebAssembly database.
+The sample data is written in one transaction with batched inserts and is only
+created for an empty workout log.
+The Coffee Tracker card opens a browser-local demo with 12 sample coffees and
+60 sample brews spanning the last 90 days. Visitors can add coffees, log brews,
+edit or delete entries, and filter the history; data is saved in local storage
+and does not sync to other devices. The Falling Sand card opens an interactive
+Canvas simulation inspired by the Java Swing project, with a preloaded scene,
+particle tools, simulation controls, and local save/load.
 
 Missing starter project cards are added automatically when the app starts, even
 when using an existing database. To add or edit other projects, use Admin ->

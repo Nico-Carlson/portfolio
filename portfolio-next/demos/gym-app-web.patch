@@ -88,3 +88,178 @@ index 0000000..dcba012
 +    serviceWorkerVersion: {{flutter_service_worker_version}},
 +  },
 +});
+diff --git a/lib/data/seed_ppl_demo.dart b/lib/data/seed_ppl_demo.dart
+new file mode 100644
+index 0000000..a61bf36
+--- /dev/null
++++ b/lib/data/seed_ppl_demo.dart
+@@ -0,0 +1,162 @@
++import 'package:flutter/foundation.dart';
++
++import 'app_database.dart';
++
++class _PplExercise {
++  const _PplExercise(
++    this.name,
++    this.reps,
++    this.startKg,
++    this.weeklyIncreaseKg,
++  );
++
++  final String name;
++  final int reps;
++  final double startKg;
++  final double weeklyIncreaseKg;
++}
++
++class _PplPlan {
++  const _PplPlan(this.name, this.splitName, this.exercises);
++
++  final String name;
++  final String splitName;
++  final List<_PplExercise> exercises;
++}
++
++const _plans = <_PplPlan>[
++  _PplPlan('Push - Demo', 'Push', [
++    _PplExercise('Bench Press', 8, 40, 2.5),
++    _PplExercise('Overhead Press', 8, 20, 1),
++    _PplExercise('Incline Dumbbell Press', 10, 14, 1),
++    _PplExercise('Lateral Raise', 12, 5, 0.5),
++    _PplExercise('Tricep Pushdown', 12, 15, 1),
++  ]),
++  _PplPlan('Pull - Demo', 'Pull', [
++    _PplExercise('Deadlift', 6, 50, 2.5),
++    _PplExercise('Barbell Row', 8, 30, 2.5),
++    _PplExercise('Lat Pulldown', 10, 30, 1),
++    _PplExercise('Seated Cable Row', 10, 25, 1),
++    _PplExercise('Dumbbell Curl', 12, 8, 0.5),
++  ]),
++  _PplPlan('Legs - Demo', 'Legs', [
++    _PplExercise('Squat', 8, 40, 2.5),
++    _PplExercise('Romanian Deadlift', 8, 35, 2.5),
++    _PplExercise('Leg Press', 10, 80, 5),
++    _PplExercise('Seated Leg Curl', 12, 25, 1),
++    _PplExercise('Calf Raise', 12, 30, 2.5),
++  ]),
++];
++
++const _daysAgo = [27, 25, 23, 20, 18, 16, 13, 11, 9, 6, 4, 2];
++
++/// Adds example PPL templates and four weeks of history to a new empty log.
++/// Existing workouts or templates are never changed.
++Future<void> seedPplDemoDataIfEmpty() async {
++  final db = await AppDatabase.instance.database;
++  await db.transaction((txn) async {
++    final counts = await txn.rawQuery('''
++      SELECT
++        (SELECT COUNT(*) FROM workouts) AS workouts,
++        (SELECT COUNT(*) FROM templates) AS templates
++    ''');
++    if ((counts.first['workouts'] as int) != 0 ||
++        (counts.first['templates'] as int) != 0) {
++      return;
++    }
++
++    final exerciseRows = await txn.query('exercises', columns: ['id', 'name']);
++    final exerciseIds = <String, int>{
++      for (final row in exerciseRows)
++        row['name'] as String: row['id'] as int,
++    };
++    final missing = {
++      for (final plan in _plans)
++        for (final exercise in plan.exercises)
++          if (!exerciseIds.containsKey(exercise.name)) exercise.name,
++    };
++    if (missing.isNotEmpty) {
++      debugPrint(
++        'Skipping sample PPL seed; missing exercises: ${missing.join(', ')}',
++      );
++      return;
++    }
++
++    final templateBatch = txn.batch();
++    for (final plan in _plans) {
++      templateBatch.insert('templates', {
++        'name': plan.name,
++        'split_name': plan.splitName,
++        'notes': 'Demo starter plan. Adjust loads to suit your training.',
++      });
++    }
++    final templateResults = await templateBatch.commit();
++    final templateIds = <String, int>{
++      for (var i = 0; i < _plans.length; i++)
++        _plans[i].splitName: templateResults[i] as int,
++    };
++
++    final templateSetsBatch = txn.batch();
++    for (final plan in _plans) {
++      for (final exercise in plan.exercises) {
++        for (var setNumber = 1; setNumber <= 3; setNumber++) {
++          templateSetsBatch.insert('template_sets', {
++            'template_id': templateIds[plan.splitName],
++            'exercise_id': exerciseIds[exercise.name],
++            'set_number': setNumber,
++            'target_reps': exercise.reps,
++            'target_weight': _weightForWeek(exercise, 3),
++            'is_warmup': 0,
++          });
++        }
++      }
++    }
++    await templateSetsBatch.commit(noResult: true);
++
++    final today = DateTime.now();
++    final startOfDay = DateTime(today.year, today.month, today.day, 17);
++    final workoutsBatch = txn.batch();
++    for (var i = 0; i < _daysAgo.length; i++) {
++      final plan = _plans[i % _plans.length];
++      final week = i ~/ _plans.length;
++      final date = startOfDay.subtract(Duration(days: _daysAgo[i]));
++      workoutsBatch.insert('workouts', {
++        'date': date.millisecondsSinceEpoch,
++        'split_name': plan.splitName,
++        'notes': 'Sample workout; replace with your own history.',
++        'ended_at': date.add(Duration(minutes: 50 + week * 2))
++            .millisecondsSinceEpoch,
++        'template_id': templateIds[plan.splitName],
++        'is_deload': 0,
++      });
++    }
++    final workoutResults = await workoutsBatch.commit();
++
++    final setsBatch = txn.batch();
++    for (var i = 0; i < _daysAgo.length; i++) {
++      final plan = _plans[i % _plans.length];
++      final week = i ~/ _plans.length;
++      final workoutId = workoutResults[i] as int;
++      for (final exercise in plan.exercises) {
++        for (var setNumber = 1; setNumber <= 3; setNumber++) {
++          setsBatch.insert('sets', {
++            'workout_id': workoutId,
++            'exercise_id': exerciseIds[exercise.name],
++            'set_number': setNumber,
++            'reps': exercise.reps + ((week + setNumber) % 2),
++            'weight': _weightForWeek(exercise, week),
++            'completed': 1,
++            'rir': 2,
++            'is_warmup': 0,
++          });
++        }
++      }
++    }
++    await setsBatch.commit(noResult: true);
++  });
++}
++
++double _weightForWeek(_PplExercise exercise, int week) =>
++    double.parse(
++      (exercise.startKg + exercise.weeklyIncreaseKg * week).toStringAsFixed(2),
++    );
+diff --git a/lib/state/workout_provider.dart b/lib/state/workout_provider.dart
+--- a/lib/state/workout_provider.dart
++++ b/lib/state/workout_provider.dart
+@@ -7,0 +8 @@
++import '../data/seed_ppl_demo.dart';
+@@ -194,0 +196 @@
++      await seedPplDemoDataIfEmpty();
