@@ -126,12 +126,12 @@ if ($count === 0) {
             'sort_order'  => 2
         ],
         [
-            'title'       => 'Custom Web Art Subscription App',
-            'subtitle'    => 'Self-hosted portfolio & subscriber management platform with PDO back-end',
-            'tags'        => 'PHP, MySQL, PDO, REST APIs, HTML/CSS',
-            'github_url'  => 'https://github.com/Nico-Carlson',
-            'embed_url'   => 'embed_demo.php?sim=db_schema',
-            'description' => "• Designed a relational database back-end and interactive admin dashboard to track monthly subscribers.\n• Implemented secure CRUD operations and optimized SQL queries using PDO prepared statements.\n• Deployed on a self-hosted Linux server to display an artist portfolio and handle live subscription signups.",
+            'title'       => 'Cait Makes — Snail Mail Club',
+            'subtitle'    => 'Flask art portfolio and monthly snail mail subscription signup',
+            'tags'        => 'Python, Flask, SQLite, HTML, CSS',
+            'github_url'  => 'https://github.com/Nico-Carlson/snail-mail',
+            'embed_url'   => '',
+            'description' => 'A Flask-powered art portfolio and monthly snail mail club. Visitors can browse artwork and sign up with their contact details and mailing address. The private dashboard manages subscribers, monthly reminders, Venmo payment status, and fulfillment; it does not process payments.',
             'sort_order'  => 3
         ]
     ];
@@ -176,6 +176,21 @@ if ($count === 0) {
     $a_stmt = $pdo->prepare("INSERT INTO admins (username, password_hash) VALUES (:u, :p)");
     $a_stmt->execute([':u' => 'admin', ':p' => $hash]);
 }
+
+$pdo->prepare("
+    UPDATE projects
+    SET title = :title, subtitle = :subtitle, tags = :tags, github_url = :github_url,
+        embed_url = :embed_url, description = :description
+    WHERE title = :legacy_title
+")->execute([
+    ':title' => 'Cait Makes — Snail Mail Club',
+    ':subtitle' => 'Flask art portfolio and monthly snail mail subscription signup',
+    ':tags' => 'Python, Flask, SQLite, HTML, CSS',
+    ':github_url' => 'https://github.com/Nico-Carlson/snail-mail',
+    ':embed_url' => '',
+    ':description' => 'A Flask-powered art portfolio and monthly snail mail club. Visitors can browse artwork and sign up with their contact details and mailing address. The private dashboard manages subscribers, monthly reminders, Venmo payment status, and fulfillment; it does not process payments.',
+    ':legacy_title' => 'Custom Web Art Subscription App',
+]);
 
 function get_site_meta(PDO $pdo): array {
     return $pdo->query("SELECT meta_key, meta_value FROM site_meta")->fetchAll(PDO::FETCH_KEY_PAIR);

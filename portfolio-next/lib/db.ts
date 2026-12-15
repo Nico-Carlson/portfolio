@@ -60,6 +60,16 @@ function open(): Database.Database {
 function ensureStarterProjects(db: Database.Database) {
   const projects = [
     {
+      title: "Cait Makes — Snail Mail Club",
+      subtitle: "Flask art portfolio and monthly snail mail subscription signup",
+      tags: "Python, Flask, SQLite, HTML, CSS",
+      github_url: "https://github.com/Nico-Carlson/snail-mail",
+      embed_url: "",
+      description:
+        "A Flask-powered art portfolio and monthly snail mail club. Visitors can browse artwork and sign up with their contact details and mailing address. The private dashboard manages subscribers, monthly reminders, Venmo payment status, and fulfillment; it does not process payments.",
+      sort_order: 3,
+    },
+    {
       title: "Coffee Tracker",
       subtitle: "Log coffee beans, brew parameters, and pour-over history",
       tags: "PHP, MySQL, PDO, HTML, CSS",
@@ -116,6 +126,19 @@ function ensureStarterProjects(db: Database.Database) {
       }
     }
   });
+  db.prepare(
+    `UPDATE projects
+     SET title = ?, subtitle = ?, tags = ?, github_url = ?, embed_url = ?, description = ?
+     WHERE title = ?`,
+  ).run(
+    "Cait Makes — Snail Mail Club",
+    "Flask art portfolio and monthly snail mail subscription signup",
+    "Python, Flask, SQLite, HTML, CSS",
+    "https://github.com/Nico-Carlson/snail-mail",
+    "",
+    "A Flask-powered art portfolio and monthly snail mail club. Visitors can browse artwork and sign up with their contact details and mailing address. The private dashboard manages subscribers, monthly reminders, Venmo payment status, and fulfillment; it does not process payments.",
+    "Custom Web Art Subscription App",
+  );
   addMissingProjects();
 }
 
@@ -168,17 +191,6 @@ function seed(db: Database.Database) {
         "• Built an interactive Lagrangian fluid simulation in JavaScript.\n• Implemented 2D/3D physics simulations in p5.js modeling autonomous steering forces and particle behaviors from The Nature of Code.\n• Developed a grid-based cellular automata sandbox game using object-oriented Java.",
       sort_order: 2,
     });
-    p.run({
-      title: "Custom Web Art Subscription App",
-      subtitle: "Self-hosted portfolio & subscriber management platform with PDO back-end",
-      tags: "PHP, MySQL, PDO, REST APIs, HTML/CSS",
-      github_url: "https://github.com/Nico-Carlson",
-      embed_url: "",
-      description:
-        "• Designed a relational database back-end and interactive admin dashboard to track monthly subscribers.\n• Implemented secure CRUD operations and optimized SQL queries using PDO prepared statements.\n• Deployed on a self-hosted Linux server to display an artist portfolio and handle live subscription signups.",
-      sort_order: 3,
-    });
-
     const e = db.prepare(
       `INSERT INTO experience (role, organization, period, details, sort_order)
        VALUES (@role, @organization, @period, @details, @sort_order)`,
